@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>AETERNA Works — เว็บรับงาน</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#151716}
+a{color:#5fd6b4}a:hover{color:#9be9d2}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,181,143,.5)}50%{box-shadow:0 0 0 6px rgba(31,181,143,0)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a3aaa6;margin-right:4px;animation:dot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+.live{animation:pulse 2s infinite}
+@media (prefers-reduced-motion:reduce){.rise,.typing span,.live{animation:none}}
+</style>
+</helmet>
+<div style="font-family: Inter, Anuphan, system-ui, sans-serif; color: #f2f2ef; background: #151716; min-height: 100vh; padding-bottom: 40px">
+
+<header style="position: sticky; top: 12px; z-index: 10; max-width: 1040px; margin: 12px auto 0; padding: 0 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 999px; background: rgba(21,23,22,.72); backdrop-filter: blur(14px); border: 1px solid #2b2f2d">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #f2f2ef">
+<img src="/_blob/eaecc01cd1a6c839cf66e209f989322b" alt="" style="width: 30px; height: 30px; border-radius: 8px">
+<span style="font-weight: 600; font-size: 16px">AETERNA Works</span>
+</a>
+<nav aria-label="เมนู" style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px">
+<a href="#how" style="text-decoration: none; color: #b9c0bc">วิธีทำงาน</a>
+<a href="#packages" style="text-decoration: none; color: #b9c0bc">แพ็กเกจ</a>
+<a href="#work" style="text-decoration: none; color: #b9c0bc">ผลงาน</a>
+<a href="#terms" style="text-decoration: none; color: #b9c0bc">เงื่อนไข</a>
+</nav>
+<div style="display: flex; gap: 8px">
+<a href="#packages" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a3f3c; color: #f2f2ef; font-size: 14px; font-weight: 500; text-decoration: none">ร้าน Tebex</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #f2f2ef; color: #151716; font-size: 14px; font-weight: 600; text-decoration: none">ขอใบเสนอราคา →</a>
+</div>
+</div>
+</header>
+
+<section id="top" style="max-width: 1040px; margin: 0 auto; padding: 96px 24px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<div class="rise" style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: #1f2221; border: 1px solid #2b2f2d; font-size: 13px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #f2f2ef; color: #151716; font-weight: 600">รับงาน</span>
+<span style="padding: 4px 10px; color: #b9c0bc">FiveM</span>
+<span style="padding: 4px 10px; color: #b9c0bc">Roblox</span>
+<span style="padding: 4px 10px; color: #b9c0bc">Web 3D</span>
+<span style="padding: 4px 10px; color: #b9c0bc">Launcher</span>
+<span style="padding: 4px 10px; color: #b9c0bc">NUI</span>
+</div>
+<h1 class="rise d1" style="margin: 0; font-size: 92px; line-height: 1.08; font-weight: 600; letter-spacing: -3px">สั่งทำระบบเกม<br>กับ <span style="display: inline-flex; vertical-align: middle; width: 84px; height: 84px; border-radius: 22px; background: #119a7a; align-items: center; justify-content: center; margin: 0 6px 10px"><img src="/_blob/eaecc01cd1a6c839cf66e209f989322b" alt="" style="width: 64px; height: 64px; border-radius: 14px"></span> AETERNA</h1>
+<p class="rise d2" style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.65; color: #b9c0bc">เล่างานใน Discord ได้ขอบเขตเป็นตัวหนังสือ ราคาเหมาตามที่เห็น เห็นความคืบหน้าทุกวัน แล้วรับงานเข้า repo ของคุณเอง พร้อมประกัน 14 วัน</p>
+<div class="rise d3" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<a href="#contact" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #f2f2ef; color: #151716; font-size: 16px; font-weight: 600; text-decoration: none">เปิดห้องงานใน Discord</a>
+<a href="#packages" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #1f2221; border: 1px solid #2b2f2d; color: #f2f2ef; font-size: 16px; font-weight: 500; text-decoration: none">ดูแพ็กเกจ</a>
+</div>
+</section>
+
+<section class="rise d4" aria-label="ตัวอย่างห้องงาน" style="max-width: 1040px; margin: 0 auto; padding: 0 24px">
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; overflow: hidden; box-shadow: 0 40px 120px -40px rgba(17,154,122,.35)">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #2b2f2d">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #ff5f57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #febc2e"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28c840"></span>
+<span style="margin-left: 12px; font-size: 13px; color: #8a918d">AETERNA Works · Discord</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 420px">
+<div style="flex: 0 1 200px; padding: 16px 12px; border-right: 1px solid #2b2f2d; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #8a918d">
+<span style="padding: 6px 10px">#เปิดงาน</span>
+<span style="padding: 6px 10px">#ผลงาน</span>
+<span style="padding: 6px 10px">#ประกาศ</span>
+<span style="padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .5px">งานของคุณ</span>
+<span style="padding: 6px 10px; border-radius: 8px; background: #262a28; color: #f2f2ef">#j012-อู่รถ</span>
+</div>
+<div style="flex: 999 1 420px; min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; text-align: left">
+<div style="display: flex; gap: 12px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #e8b84a"></span><div><div style="font-size: 14px; font-weight: 600">คุณ <span style="font-weight: 400; color: #8a918d">10:02</span></div><div style="font-size: 15px; color: #d6dbd8; line-height: 1.6">อยากได้ระบบอู่ซ่อมรถ ช่างรับงานได้ ลูกค้าจ่ายเงินในเกม</div></div></div>
+<div style="display: flex; gap: 12px"><img src="/_blob/eaecc01cd1a6c839cf66e209f989322b" alt="" style="flex: none; width: 36px; height: 36px; border-radius: 50%"><div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">works-bot <span style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #119a7a; color: #ffffff">BOT</span> <span style="font-weight: 400; color: #8a918d">10:40</span></div>
+<div style="margin-top: 6px; max-width: 460px; border-radius: 12px; background: #232725; border: 1px solid #2f3431; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #5fd6b4">ขอบเขตงาน J012 · แพ็กเกจ L</span>
+<span style="font-size: 14px; color: #d6dbd8; line-height: 1.6">หน้ารายการซ่อม · ใบแจ้งค่าซ่อม · บันทึกลงฐานข้อมูล · เทสต์ · ส่งใน 14 วัน</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 8px; background: #f2f2ef; color: #151716; font-size: 13px; font-weight: 600">ซื้อบน Tebex</span><span style="padding: 6px 12px; border-radius: 8px; border: 1px solid #3a3f3c; font-size: 13px">ดีลตรง (บริษัท)</span></div>
+</div></div></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #8a918d; padding-left: 48px"><span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #1fb58f"></span>ชำระแล้ว · เริ่มงาน 10:52</div>
+<div style="display: flex; gap: 12px"><img src="/_blob/eaecc01cd1a6c839cf66e209f989322b" alt="" style="flex: none; width: 36px; height: 36px; border-radius: 50%"><div><div style="font-size: 14px; font-weight: 600">อัปเดตวันที่ 3/5 <span style="font-weight: 400; color: #8a918d">18:00</span></div><div style="font-size: 15px; color: #d6dbd8; line-height: 1.6">ทำแล้ว: หน้ารายการซ่อม · ติด: ขอชื่อ job ช่าง · พรุ่งนี้: ใบแจ้งค่าซ่อม</div><div class="typing" style="margin-top: 10px; display: inline-flex; padding: 8px 10px; border-radius: 10px; background: #232725"><span></span><span></span><span></span></div></div></div>
+</div>
+<div style="flex: 1 1 220px; padding: 20px; border-left: 1px solid #2b2f2d; display: flex; flex-direction: column; gap: 14px; text-align: left; font-size: 13px">
+<span style="font-size: 12px; font-weight: 600; color: #8a918d">สถานะงาน</span>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: #119a7a"></span><span>ตกลงขอบเขต</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: #119a7a"></span><span>ชำระเงิน</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span class="live" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid #1fb58f; box-sizing: border-box"></span><span style="font-weight: 600">กำลังทำ · 60%</span></div>
+<div style="display: flex; gap: 10px; align-items: center; color: #8a918d"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed #4a504c; box-sizing: border-box"></span><span>ส่งงานเข้า repo</span></div>
+<div style="display: flex; gap: 10px; align-items: center; color: #8a918d"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed #4a504c; box-sizing: border-box"></span><span>ตรวจรับ · ประกัน 14 วัน</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="max-width: 1040px; margin: 0 auto; padding: 120px 24px 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px">ทำงานด้วยกันแบบไหน</h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #b9c0bc">ทุกอย่างอยู่ในห้องเดียว ไม่ต้องตามงาน ไม่ต้องเดาราคา</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+
+<article style="grid-column: span 2; min-width: 0; border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="border-radius: 14px; background: #151716; border: 1px solid #2b2f2d; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 70px; color: #8a918d">วันที่ 1</span><span style="color: #d6dbd8">วางโครงฐานข้อมูล · ต่อ job ช่าง</span></div>
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 70px; color: #8a918d">วันที่ 2</span><span style="color: #d6dbd8">หน้ารายการซ่อมขึ้นในเกมแล้ว</span></div>
+<div style="display: flex; gap: 10px"><span style="flex: none; width: 70px; color: #5fd6b4">วันนี้</span><span style="color: #f2f2ef">ใบแจ้งค่าซ่อม + เทสต์อัตโนมัติ</span></div>
+</div>
+<div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">เห็นงานทุกวัน</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">ทุกเย็นวันทำงานมีสรุปในห้อง: ทำอะไรไป ติดอะไร พรุ่งนี้ทำอะไร</p></div>
+</article>
+
+<article style="min-width: 0; border-radius: 20px; background: #9fe3cc; color: #0d2a22; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div style="border-radius: 12px; background: #c9f0e2; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace">
+<span style="font-weight: 600">your-server / resources</span>
+<span>└ garage/</span><span style="padding-left: 16px">client.lua · server.lua</span><span style="padding-left: 16px">nui/ · tests/</span>
+</div>
+<div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">ส่งเข้า repo ของคุณ</h3><p style="margin: 0; font-size: 15px; line-height: 1.6">ได้เป็น PR ใน repo ของคุณเอง หรือไฟล์ zip พร้อมวิธีติดตั้ง</p></div>
+</article>
+
+<article style="min-width: 0; border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px">
+<span style="padding: 8px 14px; border-radius: 10px; background: #232725; border: 1px solid #2f3431">เล่างาน</span><span style="height: 14px; border-left: 1.5px dashed #4a504c"></span>
+<span style="padding: 8px 14px; border-radius: 10px; background: #232725; border: 1px solid #2f3431">ตกลงขอบเขต · ซื้อแพ็กเกจ</span><span style="height: 14px; border-left: 1.5px dashed #4a504c"></span>
+<span style="padding: 8px 14px; border-radius: 10px; background: #119a7a; color: #ffffff">ส่งงาน · ตรวจรับ</span>
+</div>
+<div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">5 ขั้น จบในห้องเดียว</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">เล่างาน · ตกลงขอบเขต · ซื้อแล้วเริ่ม · ส่งให้ตรวจ · ตรวจรับ</p></div>
+</article>
+
+<article style="min-width: 0; border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 72px; font-weight: 600; letter-spacing: -3px; color: #e8b84a">14</span><span style="font-size: 16px; color: #b9c0bc">วัน</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px"><span style="height: 8px; border-radius: 4px; background: #e8b84a"></span><span style="height: 8px; border-radius: 4px; background: #e8b84a"></span><span style="height: 8px; border-radius: 4px; background: #e8b84a"></span><span style="height: 8px; border-radius: 4px; background: #e8b84a"></span><span style="height: 8px; border-radius: 4px; background: #3a3f3c"></span><span style="height: 8px; border-radius: 4px; background: #3a3f3c"></span><span style="height: 8px; border-radius: 4px; background: #3a3f3c"></span></div>
+<div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">ประกันหลังตรวจรับ</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">เจอบัคในงานที่ส่ง แก้ให้ฟรี</p></div>
+</article>
+
+<article style="min-width: 0; border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 72px; font-weight: 600; letter-spacing: -3px">800</span><span style="font-size: 16px; color: #b9c0bc">บาท/ชม.</span></div>
+<div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 600">เรทเดียว ไม่ต่อราคา</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">งบไม่พอลดขอบเขตแทน ราคาบนร้านคือราคาจริง</p></div>
+</article>
+
+</div>
+</section>
+
+<section id="packages" style="max-width: 1040px; margin: 0 auto; padding: 120px 24px 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px">แพ็กเกจ</h2><p style="margin: 0; font-size: 18px; color: #b9c0bc">ราคาเหมาตามที่เห็นบนร้าน Tebex · คุยแค่รายละเอียดงาน</p></div>
+<span style="font-size: 13px; color: #8a918d">ตัวเลขร่าง · ยืนยันตอนเปิดร้าน</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #b9c0bc">S · งานเล็ก</span><span style="font-size: 40px; font-weight: 600; letter-spacing: -1px">฿2,700</span><span style="font-size: 14px; color: #8a918d">3 ชม. · ส่งใน 3 วัน</span><span style="font-size: 15px; line-height: 1.6; color: #d6dbd8">แก้บัค 1 ตัว ปรับค่า ลองงานชิ้นแรก</span></div>
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #b9c0bc">M · งานเล็กพิเศษ</span><span style="font-size: 40px; font-weight: 600; letter-spacing: -1px">฿5,400</span><span style="font-size: 14px; color: #8a918d">6 ชม. · ส่งใน 5 วัน</span><span style="font-size: 15px; line-height: 1.6; color: #d6dbd8">บัคหลายไฟล์ ปรับระบบเดิม</span></div>
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #1fb58f; box-shadow: 0 0 0 4px rgba(31,181,143,.12); padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #5fd6b4; font-weight: 600">L · ฟีเจอร์ · นิยม</span><span style="font-size: 40px; font-weight: 600; letter-spacing: -1px">฿17,900</span><span style="font-size: 14px; color: #8a918d">20 ชม. · ส่งใน 14 วัน</span><span style="font-size: 15px; line-height: 1.6; color: #d6dbd8">ระบบย่อยใหม่ 1 ชิ้น หรือ 1 งวด</span></div>
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #b9c0bc">XL · ระบบใหม่</span><span style="font-size: 40px; font-weight: 600; letter-spacing: -1px">฿35,900</span><span style="font-size: 14px; color: #8a918d">40 ชม. · ส่งใน 28 วัน</span><span style="font-size: 15px; line-height: 1.6; color: #d6dbd8">ระบบใหม่ทั้งชุด ใหญ่กว่านี้แบ่งงวด</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="border-radius: 20px; background: #119a7a; color: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #fbe7b5">ดูแลรายเดือน</span><span style="font-size: 32px; font-weight: 600; letter-spacing: -.5px">40 ชม. ฿35,900 · 60 ชม. ฿53,800</span><span style="font-size: 15px; line-height: 1.6">แก้บัค ดูแล ทำระบบใหม่ในชั่วโมงเดียวกัน · ชั่วโมงไม่ทบเดือน</span></div>
+<div style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 28px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #b9c0bc">บริษัท · ดีลตรง</span><span style="font-size: 32px; font-weight: 600; letter-spacing: -.5px">800 บาท/ชม.</span><span style="font-size: 15px; line-height: 1.6; color: #d6dbd8">ใบเสนอราคา · หัก 3% พร้อม 50 ทวิ · ซื้อชั่วโมงเพิ่ม ฿900 · ด่วน ฿1,350</span></div>
+</div>
+</section>
+
+<section id="work" style="max-width: 1040px; margin: 0 auto; padding: 120px 24px 0; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-size: 56px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px">ผลงาน</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">FiveM · เซิร์ฟ RP</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Nakara City</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">เซิร์ฟ RP ทั้งระบบ: UI ในเกม ร้านค้า สัตว์เลี้ยง พร้อมเทสต์อัตโนมัติ</p></article>
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">Windows · open source</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Rongroi</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">ตรวจร่องรอยโปรแกรมโกงบนเครื่องผู้เล่น ดาวน์โหลด [N]+ ครั้ง</p></article>
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">FiveM · open source</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Nakara OSS</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">ชุด resource แจกฟรีให้เซิร์ฟอื่น พร้อมเอกสารติดตั้ง</p></article>
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">แอปเดสก์ท็อป</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Launcher</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">ตัวเปิดเกม อัปเดตไฟล์เอง เช็คเครื่องก่อนเข้าเล่น</p></article>
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">Roblox · Web 3D · VN</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">เกมและโลก 3D</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">เกม Roblox แบบ RP โลก 3D บนเว็บ และเกมนิยายภาพ</p></article>
+<article style="border-radius: 20px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #232725; color: #5fd6b4">AI · งานลูกค้า</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">ระบบแชท AI</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b9c0bc">ส่งมอบเป็นงวด ตรวจรับทุกงวด มีคู่มือให้แอดมินดูแลต่อ</p></article>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1040px; margin: 0 auto; padding: 120px 24px 0">
+<div style="border-radius: 28px; background: #1b1e1d; border: 1px solid #2b2f2d; padding: 64px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 40px 120px -50px rgba(17,154,122,.45)">
+<img src="/_blob/eaecc01cd1a6c839cf66e209f989322b" alt="" style="width: 64px; height: 64px; border-radius: 16px">
+<h2 style="margin: 0; font-size: 52px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px">เล่างานของคุณได้เลย</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #b9c0bc">ตอบภายใน 24 ชม. ในวันทำงาน · อีเมลสำรอง [EMAIL]</p>
+<a href="#discord" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #f2f2ef; color: #151716; font-size: 16px; font-weight: 600; text-decoration: none">เข้า Discord AETERNA Works</a>
+</div>
+<footer id="terms" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 32px 4px 0; font-size: 13px; color: #8a918d">
+<span>AETERNA Works · เรทและเทมเพลต github.com/aeterna/works</span>
+<span><a href="#privacy" style="color: #b9c0bc">ประกาศความเป็นส่วนตัว</a> · <a href="#terms" style="color: #b9c0bc">เงื่อนไขการจ้าง</a></span>
+</footer>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

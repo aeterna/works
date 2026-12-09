@@ -1,0 +1,9 @@
+# Q2 repo checks for aeterna-delegate (org-standards/delegation). Plain Node, no npm packages, no network.
+protected = [".aeterna/*", ".github/*", "docs/site-brief/*"]
+generated = []
+
+# Site tests (node --test). Pages exist, required sections and links, no forbidden words, no external scripts.
+[[checks]]
+name = "site-tests"
+cmd = 'node --test --test-randomize --test-random-seed=20261209 "tests/**/*.test.mjs"'
+timeout = 120
