@@ -1,10 +1,13 @@
 # Deploy site/ to GitHub Pages (aeterna.github.io/works).
-# Manual only: the site is public text (AGENTS.md §6), so Pik runs it after the placeholders are filled (#14).
+# Manual run deploys merged content (public text, AGENTS.md §6: Pik merges every text change).
+# The weekly schedule redeploys the same merged content with fresh download counts only (Pik 2026-12-11).
 # Runs on GitHub-hosted runners: the repo turns public at #14 (free minutes); it is not in the wsl-pik runner group.
 name: pages
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * 1' # Monday 08:00 Bangkok: refresh download counts
 
 permissions:
   contents: read
@@ -33,6 +36,40 @@ jobs:
             echo "::error::placeholders above must be filled before deploy (#14)"
             exit 1
           fi
+      - name: Fill download counts from GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Program files only (exe/msi/zip/tgz): checksums, SBOMs and signatures are not downloads of the tool.
+          count() {
+            gh api "repos/aeterna/$1/releases?per_page=100" --paginate \
+              --jq '.[].assets[] | select(.name | test("\\.(exe|msi|zip|tgz)$")) | .download_count' \
+              | awk '{s += $1} END {print s + 0}'
+          }
+          shown() { # round down to tens, group thousands: 1234 -> 1,230+
+            local n=$(( $1 / 10 * 10 )) out=""
+            while [ "$n" -ge 1000 ]; do out=$(printf ',%03d%s' $(( n % 1000 )) "$out"); n=$(( n / 1000 )); done
+            echo "$n$out+"
+          }
+          rongroi=$(count aeterna-rongroi)
+          oss=$(count nakara-oss)
+          if [ "$rongroi" -le 0 ] || [ "$oss" -le 0 ]; then
+            echo "::error::download count is zero (rongroi=$rongroi oss=$oss): GitHub API problem, refusing to publish 0"
+            exit 1
+          fi
+          total=$(( rongroi + oss ))
+          months=(ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.)
+          day=$(TZ=Asia/Bangkok date +%-d); mon=$(TZ=Asia/Bangkok date +%-m); year=$(TZ=Asia/Bangkok date +%Y)
+          today="$day ${months[$((mon - 1))]} $year"
+          for key in total rongroi oss; do
+            case $key in total) n=$total ;; rongroi) n=$rongroi ;; oss) n=$oss ;; esac
+            v=$(shown "$n")
+            sed -i -E "s#(data-dl=\"$key\">)[^<]*#\1$v#" site/index.html
+            grep -q "data-dl=\"$key\">$v<" site/index.html || { echo "::error::marker data-dl=$key not found"; exit 1; }
+          done
+          sed -i -E "s#(data-dl=\"date\">)[^<]*#\1$today#" site/index.html
+          echo "rongroi=$rongroi oss=$oss total=$total date=$today" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
