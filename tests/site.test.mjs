@@ -51,9 +51,9 @@ test('2. index.html metadata, sections, nav links, and footer links', () => {
   assert.match(footerMatch[0], /href="terms\.html"/);
 });
 
-test('3. index.html shows rate 800 and all package prices', () => {
+test('3. index.html shows direct rate 800 and all store prices', () => {
   const html = readSite('index.html');
-  for (const price of ['800', '2,700', '5,400', '17,900', '35,900', '53,800']) {
+  for (const price of ['800', '$89.99', '$169.99', '$559.98', '$1,119.96', '$29.99', '$44.99']) {
     assert.equal(html.includes(price), true, `Missing price ${price}`);
   }
 });
@@ -84,23 +84,32 @@ test('5. no banned discount/promo words in any page', () => {
   }
 });
 
-test('6. no { or } placeholders left in visible text', () => {
+test('6. no { or } or filled placeholders left in visible text', () => {
+  const filledPlaceholders = [
+    '[ลิงก์เชิญ Discord]',
+    '[อีเมลติดต่อ]',
+    '[วันที่นับ]',
+    '[N]',
+    '[30]',
+  ];
   for (const page of ['index.html', 'privacy.html', 'terms.html']) {
     const text = visibleText(readSite(page));
     assert.equal(/[{}]/.test(text), false, `${page} contains { or } in visible text`);
+    for (const ph of filledPlaceholders) {
+      assert.equal(text.includes(ph), false, `${page} still contains placeholder ${ph}`);
+    }
   }
-  const indexText = visibleText(readSite('index.html'));
-  for (const ph of ['[ลิงก์เชิญ Discord]', '[อีเมลติดต่อ]', '[วันที่นับ]']) {
-    assert.equal(indexText.includes(ph), true, `index.html missing ${ph}`);
-  }
-  const privacyText = visibleText(readSite('privacy.html'));
-  for (const ph of ['[วันที่มีผล]', '[ชื่อผู้ควบคุมข้อมูล]', '[อีเมลติดต่อ]', '[30]']) {
-    assert.equal(privacyText.includes(ph), true, `privacy.html missing ${ph}`);
-  }
-  const termsText = visibleText(readSite('terms.html'));
-  for (const ph of ['[วันที่มีผล]', '[ชื่อผู้รับจ้าง]', '[อีเมลติดต่อ]']) {
-    assert.equal(termsText.includes(ph), true, `terms.html missing ${ph}`);
-  }
+  const indexHtml = readSite('index.html');
+  assert.equal(
+    indexHtml.includes('mailto:aeterna-work@nakara-city.com'),
+    true,
+    'index.html missing mailto:aeterna-work@nakara-city.com'
+  );
+  assert.equal(
+    indexHtml.includes('https://discord.gg/eZ8CNrGe2b'),
+    true,
+    'index.html missing https://discord.gg/eZ8CNrGe2b'
+  );
 });
 
 test('7. privacy.html and terms.html contain all ## headings from markdown', () => {
@@ -119,5 +128,27 @@ test('7. privacy.html and terms.html contain all ## headings from markdown', () 
   const termsText = visibleText(readSite('terms.html'));
   for (const heading of extractH2('terms.md')) {
     assert.equal(termsText.includes(heading), true, `terms.html missing heading: ${heading}`);
+  }
+});
+
+test('8. download counters are marked for the deploy step', () => {
+  const html = readSite('index.html');
+  for (const key of ['total', 'rongroi', 'oss', 'date']) {
+    const attrMatches = [...html.matchAll(new RegExp(`\\bdata-dl=["']${key}["']`, 'g'))];
+    assert.equal(attrMatches.length, 1, `Expected exactly 1 element with data-dl="${key}"`);
+
+    const elMatches = [
+      ...html.matchAll(
+        new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bdata-dl=["']${key}["'][^>]*>([\\s\\S]*?)<\\/\\1>`, 'gi')
+      ),
+    ];
+    assert.equal(elMatches.length, 1, `Expected exactly 1 closed element with data-dl="${key}"`);
+
+    const text = elMatches[0][2].replace(/<[^>]+>/g, '').trim();
+    if (key === 'date') {
+      assert.ok(text.length > 0, 'data-dl="date" span text must be non-empty');
+    } else {
+      assert.match(text, /^\d{1,3}(,\d{3})*\+$/, `Invalid count format for data-dl="${key}": ${text}`);
+    }
   }
 });
